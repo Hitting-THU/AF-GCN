@@ -1,0 +1,153 @@
+============================================================
+GFNet 训练
+训练集: train.npz days = ['week2-Monday', 'week3-Tuesday', 'week4-Wednesday', 'week5-Thursday', 'week6-Friday', 'week7-Saturday', 'week8-Sunday']
+验证集: val.npz days = ['week1-Sunday']
+窗口样本: train=588, val=84
+GPS 辅任务权重 λ=0.0
+门控 GCN: 开启
+ETC 可信度权重: c0=30.0, power=1.0, agg=mean, w_min=0.0 | 选模: Val 无权重 MAE
+权重保存: experiments/gfnet_sweep/checkpoints/lr_3e-03.pt
+============================================================
+Epoch 001 | Train ETC: 170.4098 GPS: 228.8829 Total: 170.4098 | Total: 132.1318 | α: 0.5303 | LR: 3.00e-03
+Epoch 002 | Train ETC: 152.3768 GPS: 231.6525 Total: 152.3768 | Total: 105.6502 | α: 0.4757 | LR: 3.00e-03
+Epoch 003 | Train ETC: 122.1122 GPS: 230.9042 Total: 122.1122 | Total: 90.2949 | α: 0.4956 | LR: 3.00e-03
+Epoch 004 | Train ETC: 105.2307 GPS: 233.3029 Total: 105.2307 | Total: 93.0353 | α: 0.4876 | LR: 3.00e-03
+Epoch 005 | Train ETC: 103.4761 GPS: 234.4922 Total: 103.4761 | Total: 94.6589 | α: 0.4782 | LR: 3.00e-03
+Epoch 006 | Train ETC: 101.7603 GPS: 234.1344 Total: 101.7603 | Total: 90.1754 | α: 0.4806 | LR: 3.00e-03
+Epoch 007 | Train ETC: 100.3861 GPS: 233.3755 Total: 100.3861 | Total: 85.0450 | α: 0.4778 | LR: 3.00e-03
+Epoch 008 | Train ETC: 95.1873 GPS: 233.5004 Total: 95.1873 | Total: 76.5488 | α: 0.4775 | LR: 3.00e-03
+Epoch 009 | Train ETC: 78.6924 GPS: 231.8211 Total: 78.6924 | Total: 48.9441 | α: 0.4683 | LR: 3.00e-03
+Epoch 010 | Train ETC: 57.6149 GPS: 233.6465 Total: 57.6149 | Total: 38.5169 | α: 0.4693 | LR: 3.00e-03
+Epoch 011 | Train ETC: 46.5194 GPS: 233.3699 Total: 46.5194 | Total: 27.6668 | α: 0.4671 | LR: 3.00e-03
+Epoch 012 | Train ETC: 37.2595 GPS: 232.5411 Total: 37.2595 | Total: 21.3525 | α: 0.4758 | LR: 3.00e-03
+Epoch 013 | Train ETC: 34.1944 GPS: 233.5542 Total: 34.1944 | Total: 17.5842 | α: 0.4711 | LR: 3.00e-03
+Epoch 014 | Train ETC: 31.6057 GPS: 234.1519 Total: 31.6057 | Total: 17.8956 | α: 0.4812 | LR: 3.00e-03
+Epoch 015 | Train ETC: 31.2648 GPS: 232.5152 Total: 31.2648 | Total: 16.6748 | α: 0.4720 | LR: 3.00e-03
+Epoch 016 | Train ETC: 29.6822 GPS: 231.8412 Total: 29.6822 | Total: 17.4119 | α: 0.4728 | LR: 3.00e-03
+Epoch 017 | Train ETC: 30.3775 GPS: 231.6367 Total: 30.3775 | Total: 16.3596 | α: 0.4679 | LR: 3.00e-03
+Epoch 018 | Train ETC: 29.1471 GPS: 231.3939 Total: 29.1471 | Total: 16.9256 | α: 0.4700 | LR: 3.00e-03
+Epoch 019 | Train ETC: 28.6578 GPS: 232.6788 Total: 28.6578 | Total: 16.5064 | α: 0.4664 | LR: 3.00e-03
+Epoch 020 | Train ETC: 28.6710 GPS: 232.4371 Total: 28.6710 | Total: 15.8396 | α: 0.4687 | LR: 3.00e-03
+Epoch 021 | Train ETC: 27.2834 GPS: 233.5968 Total: 27.2834 | Total: 17.8392 | α: 0.4684 | LR: 3.00e-03
+Epoch 022 | Train ETC: 27.2781 GPS: 231.9995 Total: 27.2781 | Total: 18.9444 | α: 0.4661 | LR: 3.00e-03
+Epoch 023 | Train ETC: 27.2719 GPS: 236.0523 Total: 27.2719 | Total: 16.8249 | α: 0.4661 | LR: 3.00e-03
+Epoch 024 | Train ETC: 26.2152 GPS: 231.5964 Total: 26.2152 | Total: 15.7471 | α: 0.4706 | LR: 3.00e-03
+Epoch 025 | Train ETC: 26.2506 GPS: 232.2796 Total: 26.2506 | Total: 19.3925 | α: 0.4747 | LR: 3.00e-03
+Epoch 026 | Train ETC: 27.5002 GPS: 233.4034 Total: 27.5002 | Total: 15.8992 | α: 0.4727 | LR: 3.00e-03
+Epoch 027 | Train ETC: 26.0272 GPS: 231.1653 Total: 26.0272 | Total: 15.4356 | α: 0.4710 | LR: 3.00e-03
+Epoch 028 | Train ETC: 25.2907 GPS: 231.5745 Total: 25.2907 | Total: 15.2530 | α: 0.4591 | LR: 3.00e-03
+Epoch 029 | Train ETC: 25.5770 GPS: 232.9446 Total: 25.5770 | Total: 15.4789 | α: 0.4616 | LR: 3.00e-03
+Epoch 030 | Train ETC: 25.9166 GPS: 231.3956 Total: 25.9166 | Total: 15.2908 | α: 0.4613 | LR: 3.00e-03
+Epoch 031 | Train ETC: 25.0379 GPS: 231.4472 Total: 25.0379 | Total: 15.0432 | α: 0.4648 | LR: 3.00e-03
+Epoch 032 | Train ETC: 25.0848 GPS: 231.5211 Total: 25.0848 | Total: 17.9917 | α: 0.4658 | LR: 3.00e-03
+Epoch 033 | Train ETC: 25.1635 GPS: 231.6937 Total: 25.1635 | Total: 17.2795 | α: 0.4572 | LR: 3.00e-03
+Epoch 034 | Train ETC: 25.3492 GPS: 231.1495 Total: 25.3492 | Total: 14.7769 | α: 0.4667 | LR: 3.00e-03
+Epoch 035 | Train ETC: 25.2105 GPS: 231.7096 Total: 25.2105 | Total: 15.3033 | α: 0.4688 | LR: 3.00e-03
+Epoch 036 | Train ETC: 25.2749 GPS: 231.9356 Total: 25.2749 | Total: 16.1570 | α: 0.4691 | LR: 3.00e-03
+Epoch 037 | Train ETC: 25.0571 GPS: 231.4128 Total: 25.0571 | Total: 17.2881 | α: 0.4733 | LR: 3.00e-03
+Epoch 038 | Train ETC: 24.9408 GPS: 233.4039 Total: 24.9408 | Total: 15.3357 | α: 0.4663 | LR: 3.00e-03
+Epoch 039 | Train ETC: 24.0422 GPS: 234.5685 Total: 24.0422 | Total: 14.8189 | α: 0.4685 | LR: 3.00e-03
+Epoch 040 | Train ETC: 24.7818 GPS: 232.0133 Total: 24.7818 | Total: 15.2133 | α: 0.4618 | LR: 3.00e-03 -> 1.50e-03
+Epoch 041 | Train ETC: 24.4554 GPS: 234.4408 Total: 24.4554 | Total: 15.6297 | α: 0.4681 | LR: 1.50e-03
+Epoch 042 | Train ETC: 25.1726 GPS: 231.9802 Total: 25.1726 | Total: 14.6474 | α: 0.4687 | LR: 1.50e-03
+Epoch 043 | Train ETC: 23.9670 GPS: 231.4915 Total: 23.9670 | Total: 14.6598 | α: 0.4664 | LR: 1.50e-03
+Epoch 044 | Train ETC: 24.4257 GPS: 230.5099 Total: 24.4257 | Total: 15.0097 | α: 0.4635 | LR: 1.50e-03
+Epoch 045 | Train ETC: 24.6709 GPS: 232.0338 Total: 24.6709 | Total: 14.9776 | α: 0.4646 | LR: 1.50e-03
+Epoch 046 | Train ETC: 24.2817 GPS: 232.0144 Total: 24.2817 | Total: 14.3941 | α: 0.4632 | LR: 1.50e-03
+Epoch 047 | Train ETC: 23.8335 GPS: 231.4577 Total: 23.8335 | Total: 14.8494 | α: 0.4622 | LR: 1.50e-03
+Epoch 048 | Train ETC: 24.0020 GPS: 232.5369 Total: 24.0020 | Total: 15.5132 | α: 0.4685 | LR: 1.50e-03
+Epoch 049 | Train ETC: 23.9176 GPS: 235.1827 Total: 23.9176 | Total: 14.4640 | α: 0.4677 | LR: 1.50e-03
+Epoch 050 | Train ETC: 23.6402 GPS: 231.1907 Total: 23.6402 | Total: 15.0480 | α: 0.4665 | LR: 1.50e-03
+Epoch 051 | Train ETC: 23.9730 GPS: 234.8028 Total: 23.9730 | Total: 15.1482 | α: 0.4694 | LR: 1.50e-03
+Epoch 052 | Train ETC: 24.5426 GPS: 232.3494 Total: 24.5426 | Total: 14.4301 | α: 0.4649 | LR: 1.50e-03 -> 7.50e-04
+Epoch 053 | Train ETC: 23.9293 GPS: 231.5512 Total: 23.9293 | Total: 14.5280 | α: 0.4618 | LR: 7.50e-04
+Epoch 054 | Train ETC: 23.4341 GPS: 231.1209 Total: 23.4341 | Total: 14.4082 | α: 0.4625 | LR: 7.50e-04
+Epoch 055 | Train ETC: 23.9330 GPS: 232.0349 Total: 23.9330 | Total: 14.2854 | α: 0.4662 | LR: 7.50e-04
+Epoch 056 | Train ETC: 24.2229 GPS: 230.5943 Total: 24.2229 | Total: 14.2748 | α: 0.4687 | LR: 7.50e-04
+Epoch 057 | Train ETC: 23.8491 GPS: 231.9054 Total: 23.8491 | Total: 14.4278 | α: 0.4690 | LR: 7.50e-04
+Epoch 058 | Train ETC: 23.3341 GPS: 233.0199 Total: 23.3341 | Total: 14.5928 | α: 0.4673 | LR: 7.50e-04
+Epoch 059 | Train ETC: 23.8637 GPS: 232.3096 Total: 23.8637 | Total: 14.4996 | α: 0.4676 | LR: 7.50e-04
+Epoch 060 | Train ETC: 23.2393 GPS: 230.7990 Total: 23.2393 | Total: 14.1571 | α: 0.4669 | LR: 7.50e-04
+Epoch 061 | Train ETC: 23.3002 GPS: 231.1806 Total: 23.3002 | Total: 14.2897 | α: 0.4664 | LR: 7.50e-04
+Epoch 062 | Train ETC: 23.3516 GPS: 232.4133 Total: 23.3516 | Total: 14.2419 | α: 0.4659 | LR: 7.50e-04
+Epoch 063 | Train ETC: 23.2713 GPS: 231.1000 Total: 23.2713 | Total: 14.4237 | α: 0.4673 | LR: 7.50e-04
+Epoch 064 | Train ETC: 23.7824 GPS: 231.8917 Total: 23.7824 | Total: 14.3449 | α: 0.4677 | LR: 7.50e-04
+Epoch 065 | Train ETC: 23.3637 GPS: 230.9135 Total: 23.3637 | Total: 14.3066 | α: 0.4687 | LR: 7.50e-04
+Epoch 066 | Train ETC: 23.3218 GPS: 232.1801 Total: 23.3218 | Total: 14.3977 | α: 0.4692 | LR: 7.50e-04 -> 3.75e-04
+Epoch 067 | Train ETC: 23.7767 GPS: 232.3762 Total: 23.7767 | Total: 14.2675 | α: 0.4699 | LR: 3.75e-04
+Epoch 068 | Train ETC: 23.3185 GPS: 232.4055 Total: 23.3185 | Total: 14.1532 | α: 0.4698 | LR: 3.75e-04
+Epoch 069 | Train ETC: 23.3707 GPS: 233.4467 Total: 23.3707 | Total: 14.2207 | α: 0.4698 | LR: 3.75e-04
+Epoch 070 | Train ETC: 23.4222 GPS: 236.2163 Total: 23.4222 | Total: 14.1510 | α: 0.4702 | LR: 3.75e-04
+Epoch 071 | Train ETC: 23.1779 GPS: 231.3399 Total: 23.1779 | Total: 14.2562 | α: 0.4695 | LR: 3.75e-04
+Epoch 072 | Train ETC: 23.5511 GPS: 231.4092 Total: 23.5511 | Total: 14.2274 | α: 0.4685 | LR: 3.75e-04
+Epoch 073 | Train ETC: 23.3182 GPS: 232.9130 Total: 23.3182 | Total: 14.3454 | α: 0.4682 | LR: 3.75e-04
+Epoch 074 | Train ETC: 23.1135 GPS: 231.8729 Total: 23.1135 | Total: 14.1755 | α: 0.4694 | LR: 3.75e-04
+Epoch 075 | Train ETC: 23.7786 GPS: 231.3397 Total: 23.7786 | Total: 14.4598 | α: 0.4699 | LR: 3.75e-04
+Epoch 076 | Train ETC: 23.4864 GPS: 231.7846 Total: 23.4864 | Total: 14.5077 | α: 0.4699 | LR: 3.75e-04 -> 1.88e-04
+Epoch 077 | Train ETC: 23.6486 GPS: 232.1441 Total: 23.6486 | Total: 14.3068 | α: 0.4692 | LR: 1.88e-04
+Epoch 078 | Train ETC: 23.2633 GPS: 230.9513 Total: 23.2633 | Total: 14.3293 | α: 0.4696 | LR: 1.88e-04
+Epoch 079 | Train ETC: 23.7554 GPS: 231.7017 Total: 23.7554 | Total: 14.0976 | α: 0.4683 | LR: 1.88e-04
+Epoch 080 | Train ETC: 23.2757 GPS: 230.9403 Total: 23.2757 | Total: 14.2376 | α: 0.4692 | LR: 1.88e-04
+Epoch 081 | Train ETC: 22.9526 GPS: 231.8307 Total: 22.9526 | Total: 14.2111 | α: 0.4680 | LR: 1.88e-04
+Epoch 082 | Train ETC: 22.7800 GPS: 232.0403 Total: 22.7800 | Total: 14.2604 | α: 0.4685 | LR: 1.88e-04
+Epoch 083 | Train ETC: 23.0064 GPS: 230.7495 Total: 23.0064 | Total: 14.1561 | α: 0.4677 | LR: 1.88e-04
+Epoch 084 | Train ETC: 23.0765 GPS: 230.2082 Total: 23.0765 | Total: 14.2434 | α: 0.4684 | LR: 1.88e-04
+Epoch 085 | Train ETC: 22.9552 GPS: 231.4328 Total: 22.9552 | Total: 14.1459 | α: 0.4669 | LR: 1.88e-04 -> 9.38e-05
+Epoch 086 | Train ETC: 22.9042 GPS: 231.1993 Total: 22.9042 | Total: 14.1053 | α: 0.4669 | LR: 9.38e-05
+Epoch 087 | Train ETC: 23.2912 GPS: 232.0783 Total: 23.2912 | Total: 14.0955 | α: 0.4672 | LR: 9.38e-05
+Epoch 088 | Train ETC: 23.0992 GPS: 233.1287 Total: 23.0992 | Total: 14.1019 | α: 0.4673 | LR: 9.38e-05
+Epoch 089 | Train ETC: 23.2376 GPS: 231.3831 Total: 23.2376 | Total: 14.1830 | α: 0.4674 | LR: 9.38e-05
+Epoch 090 | Train ETC: 23.7827 GPS: 230.7018 Total: 23.7827 | Total: 14.2543 | α: 0.4674 | LR: 9.38e-05
+Epoch 091 | Train ETC: 23.3039 GPS: 232.8731 Total: 23.3039 | Total: 14.2237 | α: 0.4675 | LR: 9.38e-05
+Epoch 092 | Train ETC: 22.9519 GPS: 232.3801 Total: 22.9519 | Total: 14.1622 | α: 0.4674 | LR: 9.38e-05
+Epoch 093 | Train ETC: 23.1498 GPS: 231.7305 Total: 23.1498 | Total: 14.1311 | α: 0.4675 | LR: 9.38e-05 -> 4.69e-05
+Epoch 094 | Train ETC: 22.8935 GPS: 230.2843 Total: 22.8935 | Total: 14.1239 | α: 0.4674 | LR: 4.69e-05
+Epoch 095 | Train ETC: 22.8072 GPS: 232.1173 Total: 22.8072 | Total: 14.1396 | α: 0.4675 | LR: 4.69e-05
+Epoch 096 | Train ETC: 22.9098 GPS: 230.6433 Total: 22.9098 | Total: 14.1409 | α: 0.4673 | LR: 4.69e-05
+Epoch 097 | Train ETC: 23.1035 GPS: 232.2852 Total: 23.1035 | Total: 14.1513 | α: 0.4671 | LR: 4.69e-05
+Epoch 098 | Train ETC: 23.2721 GPS: 233.0433 Total: 23.2721 | Total: 14.1584 | α: 0.4669 | LR: 4.69e-05
+Epoch 099 | Train ETC: 22.8340 GPS: 231.1586 Total: 22.8340 | Total: 14.1901 | α: 0.4667 | LR: 4.69e-05 -> 2.34e-05
+Epoch 100 | Train ETC: 22.7701 GPS: 230.5193 Total: 22.7701 | Total: 14.1958 | α: 0.4668 | LR: 2.34e-05
+Epoch 101 | Train ETC: 22.8604 GPS: 232.7852 Total: 22.8604 | Total: 14.1920 | α: 0.4669 | LR: 2.34e-05
+Epoch 102 | Train ETC: 22.9440 GPS: 230.6867 Total: 22.9440 | Total: 14.1873 | α: 0.4668 | LR: 2.34e-05
+Epoch 103 | Train ETC: 23.0197 GPS: 231.6113 Total: 23.0197 | Total: 14.2068 | α: 0.4669 | LR: 2.34e-05
+Epoch 104 | Train ETC: 22.7741 GPS: 232.4957 Total: 22.7741 | Total: 14.2016 | α: 0.4668 | LR: 2.34e-05
+Epoch 105 | Train ETC: 22.8460 GPS: 231.5403 Total: 22.8460 | Total: 14.1861 | α: 0.4667 | LR: 2.34e-05 -> 1.17e-05
+Epoch 106 | Train ETC: 22.9882 GPS: 233.5326 Total: 22.9882 | Total: 14.1782 | α: 0.4666 | LR: 1.17e-05
+Epoch 107 | Train ETC: 23.0125 GPS: 232.9856 Total: 23.0125 | Total: 14.1719 | α: 0.4665 | LR: 1.17e-05
+Epoch 108 | Train ETC: 23.1374 GPS: 232.5424 Total: 23.1374 | Total: 14.1678 | α: 0.4665 | LR: 1.17e-05
+Epoch 109 | Train ETC: 23.3020 GPS: 232.6732 Total: 23.3020 | Total: 14.1619 | α: 0.4664 | LR: 1.17e-05
+Epoch 110 | Train ETC: 22.6247 GPS: 232.8446 Total: 22.6247 | Total: 14.1558 | α: 0.4664 | LR: 1.17e-05
+Epoch 111 | Train ETC: 23.1663 GPS: 231.8045 Total: 23.1663 | Total: 14.1594 | α: 0.4665 | LR: 1.17e-05 -> 5.86e-06
+Epoch 112 | Train ETC: 25.3168 GPS: 232.0214 Total: 25.3168 | Total: 14.1605 | α: 0.4665 | LR: 5.86e-06
+Epoch 113 | Train ETC: 23.0740 GPS: 230.3420 Total: 23.0740 | Total: 14.1634 | α: 0.4665 | LR: 5.86e-06
+Epoch 114 | Train ETC: 23.0981 GPS: 231.1834 Total: 23.0981 | Total: 14.1674 | α: 0.4665 | LR: 5.86e-06
+Epoch 115 | Train ETC: 23.0834 GPS: 231.2147 Total: 23.0834 | Total: 14.1669 | α: 0.4665 | LR: 5.86e-06
+Epoch 116 | Train ETC: 23.1097 GPS: 231.4697 Total: 23.1097 | Total: 14.1652 | α: 0.4665 | LR: 5.86e-06
+Epoch 117 | Train ETC: 22.8051 GPS: 231.6754 Total: 22.8051 | Total: 14.1661 | α: 0.4665 | LR: 5.86e-06 -> 2.93e-06
+Epoch 118 | Train ETC: 23.3513 GPS: 231.8959 Total: 23.3513 | Total: 14.1626 | α: 0.4664 | LR: 2.93e-06
+Epoch 119 | Train ETC: 23.1948 GPS: 232.0234 Total: 23.1948 | Total: 14.1612 | α: 0.4664 | LR: 2.93e-06
+Epoch 120 | Train ETC: 22.9235 GPS: 232.2586 Total: 22.9235 | Total: 14.1654 | α: 0.4664 | LR: 2.93e-06
+Epoch 121 | Train ETC: 23.4977 GPS: 232.2250 Total: 23.4977 | Total: 14.1655 | α: 0.4664 | LR: 2.93e-06
+Epoch 122 | Train ETC: 22.9213 GPS: 231.5346 Total: 22.9213 | Total: 14.1675 | α: 0.4664 | LR: 2.93e-06
+Epoch 123 | Train ETC: 23.5154 GPS: 232.5702 Total: 23.5154 | Total: 14.1658 | α: 0.4664 | LR: 2.93e-06 -> 1.46e-06
+Epoch 124 | Train ETC: 22.9712 GPS: 231.5523 Total: 22.9712 | Total: 14.1662 | α: 0.4664 | LR: 1.46e-06
+Epoch 125 | Train ETC: 23.3711 GPS: 233.0943 Total: 23.3711 | Total: 14.1648 | α: 0.4664 | LR: 1.46e-06
+Epoch 126 | Train ETC: 23.1880 GPS: 231.4978 Total: 23.1880 | Total: 14.1640 | α: 0.4664 | LR: 1.46e-06
+Epoch 127 | Train ETC: 22.9881 GPS: 230.6337 Total: 22.9881 | Total: 14.1641 | α: 0.4664 | LR: 1.46e-06
+Epoch 128 | Train ETC: 22.7039 GPS: 231.6416 Total: 22.7039 | Total: 14.1637 | α: 0.4664 | LR: 1.46e-06
+Epoch 129 | Train ETC: 25.2117 GPS: 230.5975 Total: 25.2117 | Total: 14.1642 | α: 0.4664 | LR: 1.46e-06 -> 1.00e-06
+Epoch 130 | Train ETC: 23.1385 GPS: 231.3007 Total: 23.1385 | Total: 14.1640 | α: 0.4664 | LR: 1.00e-06
+Epoch 131 | Train ETC: 22.7732 GPS: 230.6866 Total: 22.7732 | Total: 14.1642 | α: 0.4664 | LR: 1.00e-06
+Epoch 132 | Train ETC: 23.0097 GPS: 232.5725 Total: 23.0097 | Total: 14.1640 | α: 0.4664 | LR: 1.00e-06
+Epoch 133 | Train ETC: 23.2125 GPS: 235.1778 Total: 23.2125 | Total: 14.1645 | α: 0.4664 | LR: 1.00e-06
+Epoch 134 | Train ETC: 22.8146 GPS: 232.0268 Total: 22.8146 | Total: 14.1656 | α: 0.4664 | LR: 1.00e-06
+Epoch 135 | Train ETC: 23.0303 GPS: 230.6146 Total: 23.0303 | Total: 14.1650 | α: 0.4664 | LR: 1.00e-06
+Epoch 136 | Train ETC: 22.9345 GPS: 230.9687 Total: 22.9345 | Total: 14.1649 | α: 0.4664 | LR: 1.00e-06
+Epoch 137 | Train ETC: 23.0415 GPS: 232.1273 Total: 23.0415 | Total: 14.1652 | α: 0.4664 | LR: 1.00e-06
+[INFO] Early stopping (patience=50, best epoch=87)
+============================================================
+训练完成，最优验证 ETC MAE: 14.0955 (epoch 87)
+权重: experiments/gfnet_sweep/checkpoints/lr_3e-03.pt
+下一步: python eval_gfnet.py  /  python test_gfnet.py
+============================================================
