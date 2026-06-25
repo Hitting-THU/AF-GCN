@@ -1,8 +1,8 @@
 """
-从 GPSprc 点数据构建 GPS 段级（leg）表：
-  相邻有效点 → 段速度 + 路网推断 nodes 路径（ETC 同构 list 字符串）
+从 GPSprc_pts 点数据构建 GPS 段级（leg）表：
+  相邻有效点 → 段速度 + 路网推断 nodes 路径（与 ETC 同构 list 字符串）
 
-暂不聚合到 (day, slot, node)。
+输出 GPSprc_legs/；下游 build_gps_legs_single_node.py 再筛单 node 写入 GPSprc/。
 """
 
 import argparse
@@ -14,7 +14,7 @@ from collections import deque
 import numpy as np
 import pandas as pd
 
-GPS_DIR = "GPSprc"
+GPS_DIR = "GPSprc_pts"
 OUTPUT_DIR = "GPSprc_legs"
 NODE_INFO_PATH = "data/node_info.csv"
 EDGE_INFO_PATH = "data/edge_info.csv"

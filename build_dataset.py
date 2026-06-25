@@ -11,8 +11,10 @@ SLOTS_PER_DAY = 96
 
 GPS_DIR = "GPSprc"
 ETC_DIR = "ETCprc"
+ETC_TRIP_SPLIT_PATH = "data/etc_trip_split_pass2.npz"
 NODE_INFO_PATH = "data/node_info.csv"
 DEFAULT_OUTPUT_PATH = "dataset_full.npz"
+DEFAULT_ETC_SOURCE = "trip_split"
 
 DAY_KEY_PATTERN = re.compile(
     r"^(week\d+-(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))"
@@ -171,17 +173,27 @@ def load_gps():
     for file in sorted(os.listdir(GPS_DIR)):
         if not file.endswith(".csv"):
             continue
+        if file == "build_summary.csv":
+            continue
 
         day_key = parse_day_key(file)
         df = pd.read_csv(os.path.join(GPS_DIR, file))
-        df["node_id"] = df["node_id"].astype(str).str.strip()
-        df = df[df["node_id"].isin(node2idx)]
+
+        if "node_id" in df.columns:
+            node_col = "node_id"
+        elif "node" in df.columns:
+            node_col = "node"
+        else:
+            raise ValueError(f"{file} 缺少 node_id 或 node 列")
+
+        df[node_col] = df[node_col].astype(str).str.strip()
+        df = df[df[node_col].isin(node2idx)]
 
         df["slot"] = df["SIGNALTIME"].apply(time_to_slot)
         df = df.dropna(subset=["slot"])
         df["slot"] = df["slot"].astype(int)
         df["day"] = day_key
-        df["node"] = df["node_id"]
+        df["node"] = df[node_col]
 
         records.append(df[["day", "slot", "node", "SPEED"]].rename(columns={"SPEED": "speed"}))
 
@@ -210,6 +222,23 @@ def build_gps_tensor(df, gps_hist_edges):
         if col not in feat.columns:
             feat[col] = 0.0
     return feat[keys + cols], cols
+
+
+def pack_scalar_etc_features(mu, count, etc_hist_edges):
+    """将行程拆分得到的单标量 μ 打包为与旧版一致的 14 维 ETC 特征。"""
+    if mu <= 0.0 or count <= 0.0:
+        return {col: 0.0 for col in ETC_FEATURE_COLS}
+
+    out = {
+        "mean": float(mu),
+        "median": float(mu),
+        "std": 0.0,
+        "count": float(count),
+    }
+    props = hist_proportions(np.array([mu], dtype=np.float64), etc_hist_edges)
+    for col, val in zip(HIST_COLS, props):
+        out[col] = float(val)
+    return out
 
 
 def load_etc():
@@ -270,7 +299,7 @@ def load_etc():
     return pd.DataFrame(records)
 
 
-def build_etc_tensor(df, etc_hist_edges):
+def build_etc_tensor_legacy(df, etc_hist_edges):
     keys = ["day", "slot", "node"]
     cols = ETC_FEATURE_COLS
     rows = []
@@ -291,7 +320,60 @@ def build_etc_tensor(df, etc_hist_edges):
     return feat[keys + cols], cols
 
 
-def build_tensor(gps_feat, etc_feat, gps_cols, etc_cols):
+def build_etc_tensor_from_trip_split(
+    trip_split_path=ETC_TRIP_SPLIT_PATH,
+    target_days=None,
+):
+    """从 etc_trip_split.npz 读取 X_etc_seg，打包为旧版 etc_feat 表。"""
+    if not os.path.exists(trip_split_path):
+        raise FileNotFoundError(
+            f"未找到 {trip_split_path}，请先运行 python etc_trip_split.py"
+        )
+
+    data = np.load(trip_split_path, allow_pickle=True)
+    split_days = [str(d) for d in data["days"]]
+    split_nodes = [str(n) for n in data["nodes"]]
+    x_seg = data["X_etc_seg"]
+    seg_count = data["seg_count"] if "seg_count" in data else (x_seg > 0).astype(np.float32)
+
+    if target_days is None:
+        target_days = split_days
+    else:
+        target_days = [str(d) for d in target_days]
+
+    day2idx_split = {d: i for i, d in enumerate(split_days)}
+    missing_days = [d for d in target_days if d not in day2idx_split]
+    if missing_days:
+        raise ValueError(f"trip_split 中缺少以下 day: {missing_days}")
+
+    etc_hist_edges = global_hist_edges(x_seg[x_seg > 0])
+
+    rows = []
+    for day in target_days:
+        d_idx = day2idx_split[day]
+        for slot in range(SLOTS_PER_DAY):
+            for node in split_nodes:
+                if node not in node2idx:
+                    continue
+                n_idx = node2idx[node]
+                mu = float(x_seg[d_idx, slot, n_idx])
+                cnt = float(seg_count[d_idx, slot, n_idx])
+                if mu <= 0.0:
+                    continue
+                stats = pack_scalar_etc_features(mu, cnt, etc_hist_edges)
+                rows.append({"day": day, "slot": slot, "node": node, **stats})
+
+    feat = pd.DataFrame(rows)
+    cols = ETC_FEATURE_COLS
+    if feat.empty:
+        feat = pd.DataFrame(columns=["day", "slot", "node"] + cols)
+    for col in cols:
+        if col not in feat.columns:
+            feat[col] = 0.0
+    return feat[["day", "slot", "node"] + cols], cols, etc_hist_edges, data
+
+
+def build_tensor(gps_feat, etc_feat, gps_cols, etc_cols, y_from_etc_mean=True):
     gps_days = set(gps_feat["day"].unique())
     etc_days = set(etc_feat["day"].unique())
     days = sorted(gps_days | etc_days)
@@ -328,34 +410,55 @@ def build_tensor(gps_feat, etc_feat, gps_cols, etc_cols):
         slot = int(row["slot"])
         node_idx = node2idx[row["node"]]
         x_etc[day_idx, slot, node_idx, :] = row[etc_cols].to_numpy(dtype=np.float32)
-        y[day_idx, slot, node_idx, 0] = row["mean"]
+        if y_from_etc_mean:
+            y[day_idx, slot, node_idx, 0] = row["mean"]
 
     return x_gps, x_etc, y, days
 
 
-def build_dataset(output_path=DEFAULT_OUTPUT_PATH):
+def build_dataset(
+    output_path=DEFAULT_OUTPUT_PATH,
+    etc_source=DEFAULT_ETC_SOURCE,
+    etc_trip_split_path=ETC_TRIP_SPLIT_PATH,
+    y_from_etc_mean=True,
+):
     print("节点数 N =", len(nodes))
 
     gps_df = load_gps()
-    etc_df = load_etc()
     print("GPS day 数:", gps_df["day"].nunique())
-    print("ETC day 数:", etc_df["day"].nunique())
 
     gps_hist_edges = global_hist_edges(gps_df["speed"])
-    etc_hist_edges = global_hist_edges(etc_df["travel_time"])
+    gps_feat, gps_cols = build_gps_tensor(gps_df, gps_hist_edges)
+
+    trip_split_bundle = None
+    if etc_source == "trip_split":
+        days_union = sorted(set(gps_feat["day"].unique()))
+        etc_feat, etc_cols, etc_hist_edges, trip_split_bundle = build_etc_tensor_from_trip_split(
+            trip_split_path=etc_trip_split_path,
+            target_days=days_union,
+        )
+        print(f"ETC 来源: 行程拆分 ({etc_trip_split_path})")
+        print("ETC day 数:", etc_feat["day"].nunique() if not etc_feat.empty else 0)
+    elif etc_source == "legacy":
+        etc_df = load_etc()
+        print("ETC day 数:", etc_df["day"].nunique())
+        etc_hist_edges = global_hist_edges(etc_df["travel_time"])
+        etc_feat, etc_cols = build_etc_tensor_legacy(etc_df, etc_hist_edges)
+        print("ETC 来源: 旧版按长度拆分聚合")
+    else:
+        raise ValueError(f"未知 etc_source: {etc_source}")
+
     print("GPS 直方图边界 (km/h):", gps_hist_edges)
     print("ETC 直方图边界 (s):", etc_hist_edges)
-
-    gps_feat, gps_cols = build_gps_tensor(gps_df, gps_hist_edges)
-    etc_feat, etc_cols = build_etc_tensor(etc_df, etc_hist_edges)
     print("GPS 特征列:", gps_cols)
     print("ETC 特征列:", etc_cols)
 
-    x_gps, x_etc, y, days = build_tensor(gps_feat, etc_feat, gps_cols, etc_cols)
+    x_gps, x_etc, y, days = build_tensor(
+        gps_feat, etc_feat, gps_cols, etc_cols, y_from_etc_mean=y_from_etc_mean
+    )
     weekdays = np.array([weekday_from_day_key(day) for day in days], dtype=np.int32)
 
-    np.savez(
-        output_path,
+    save_kwargs = dict(
         X_gps=x_gps,
         X_etc=x_etc,
         Y=y,
@@ -366,7 +469,17 @@ def build_dataset(output_path=DEFAULT_OUTPUT_PATH):
         etc_feature_cols=np.array(etc_cols),
         gps_hist_edges=gps_hist_edges.astype(np.float32),
         etc_hist_edges=etc_hist_edges.astype(np.float32),
+        etc_source=np.array(etc_source),
     )
+    if trip_split_bundle is not None:
+        if "T_OD" in trip_split_bundle:
+            save_kwargs["T_OD"] = trip_split_bundle["T_OD"].astype(np.float32)
+        if "mask_OD" in trip_split_bundle:
+            save_kwargs["mask_OD"] = trip_split_bundle["mask_OD"].astype(np.uint8)
+        if "alpha_max" in trip_split_bundle:
+            save_kwargs["etc_alpha_max"] = trip_split_bundle["alpha_max"].astype(np.float32)
+
+    np.savez(output_path, **save_kwargs)
 
     print("Saved:", output_path)
     print("X_gps:", x_gps.shape)
@@ -378,11 +491,32 @@ def build_dataset(output_path=DEFAULT_OUTPUT_PATH):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="构建 AFGCN 路段级特征数据集（统计量 + 直方图）")
+    parser = argparse.ArgumentParser(description="构建 GFNet 路段级特征数据集")
     parser.add_argument(
         "--output",
         default=DEFAULT_OUTPUT_PATH,
         help="输出 npz 路径",
     )
+    parser.add_argument(
+        "--etc-source",
+        choices=("trip_split", "legacy"),
+        default=DEFAULT_ETC_SOURCE,
+        help="ETC 段级输入来源: trip_split=行程拆分 npz(默认 pass2); legacy=按长度拆分",
+    )
+    parser.add_argument(
+        "--etc-trip-split",
+        default=ETC_TRIP_SPLIT_PATH,
+        help="行程拆分结果 npz 路径(默认 data/etc_trip_split_pass2.npz)",
+    )
+    parser.add_argument(
+        "--no-y-from-etc",
+        action="store_true",
+        help="不把 ETC mean 写入 Y（后续改 GPS 标签时用）",
+    )
     args = parser.parse_args()
-    build_dataset(output_path=args.output)
+    build_dataset(
+        output_path=args.output,
+        etc_source=args.etc_source,
+        etc_trip_split_path=args.etc_trip_split,
+        y_from_etc_mean=not args.no_y_from_etc,
+    )

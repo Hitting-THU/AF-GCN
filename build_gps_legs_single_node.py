@@ -1,7 +1,8 @@
 """
-从 GPSprc_legs 导出「仅经过单个 node」的副本，列格式尽量对齐 GPSprc。
+从 GPSprc_legs 导出「仅经过单个 node」的 GPS 点表，写入建模目录 GPSprc/。
 
-输出目录默认 GPSprc_legs_single_node/，文件名与 GPSprc 原始半天文件一致。
+列格式与早期点级 GPSprc 兼容，但 node 列来自 leg 路径推断（单段停留）。
+复现需先有 GPSprc_pts/（点级 node_id）与 GPSprc_legs/（build_gps_legs.py 产出）。
 """
 
 import argparse
@@ -11,8 +12,8 @@ import os
 import pandas as pd
 
 LEGS_DIR = "GPSprc_legs"
-GPS_DIR = "GPSprc"
-OUTPUT_DIR = "GPSprc_legs_single_node"
+GPS_PTS_DIR = "GPSprc_pts"
+OUTPUT_DIR = "GPSprc"
 
 GPS_COLUMNS = [
     "CARID",
@@ -112,7 +113,7 @@ def export_single_node_file(legs_path, gps_path, out_path):
     return len(legs), len(out)
 
 
-def build_single_node_exports(legs_dir=LEGS_DIR, gps_dir=GPS_DIR, output_dir=OUTPUT_DIR):
+def build_single_node_exports(legs_dir=LEGS_DIR, gps_dir=GPS_PTS_DIR, output_dir=OUTPUT_DIR):
     os.makedirs(output_dir, exist_ok=True)
 
     legs_files = sorted(f for f in os.listdir(legs_dir) if f.endswith("_legs.csv"))
@@ -154,14 +155,14 @@ def build_single_node_exports(legs_dir=LEGS_DIR, gps_dir=GPS_DIR, output_dir=OUT
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="导出仅单 node 的 GPS legs 副本（列格式对齐 GPSprc）"
+        description="从 GPS legs 导出单 node 点表到 GPSprc/（建模用 GPS 输入）"
     )
     parser.add_argument("--legs-dir", default=LEGS_DIR)
-    parser.add_argument("--gps-dir", default=GPS_DIR)
+    parser.add_argument("--gps-pts-dir", default=GPS_PTS_DIR, help="点级 GPS（含 node_id），用于坐标回填")
     parser.add_argument("--output-dir", default=OUTPUT_DIR)
     args = parser.parse_args()
     build_single_node_exports(
         legs_dir=args.legs_dir,
-        gps_dir=args.gps_dir,
+        gps_dir=args.gps_pts_dir,
         output_dir=args.output_dir,
     )
